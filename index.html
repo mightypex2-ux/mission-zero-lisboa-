@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO Mission: Lisboa</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            border: 1px solid #00ff41;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+            max-width: 400px;
+        }
+        input {
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 10px;
+            width: 80%;
+            margin-top: 20px;
+            text-align: center;
+        }
+        button {
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #00cc33; }
+        .hidden { display: none; }
+        .success { color: #fff; background: #222; padding: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quiz-container">
+        <h2>> MISSÃO ZERO_LISBOA</h2>
+        <p>Resolve a charada para desbloquear o acesso e reclamar 369 MEOW:</p>
+        <hr>
+        <p><strong>"Sou uma linguagem que corre no browser, o meu nome começa com 'J' e não sou Java. Quem sou eu?"</strong></p>
+        
+        <input type="text" id="answer" placeholder="A tua resposta...">
+        <br>
+        <button onclick="checkAnswer()">VERIFICAR</button>
+        <p id="error" style="color: red; font-size: 0.8em;" class="hidden">Acesso negado. Tenta novamente.</p>
+    </div>
+
+    <div class="container hidden" id="success-container">
+        <h2 style="color: #00ff41;">ACESSO CONCEDIDO</h2>
+        <p>Parabéns, coder. O teu prémio de 369 MEOW aguarda-te no ZERO Messenger.</p>
+        <p><strong>Código de Convite:</strong><br> <span style="font-size: 1.5em; color: gold;">mighty-q4ygxn</span></p>
+        <br>
+        <a href="https://zos.zero.tech/get-access" style="color: #00ff41; text-decoration: underline; font-weight: bold;">ENTRAR NA ZERO MESSENGER</a>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const ans = document.getElementById('answer').value.toLowerCase().trim();
+            if(ans === 'javascript' || ans === 'js') {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('success-container').classList.remove('hidden');
+            } else {
+                document.getElementById('error').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
